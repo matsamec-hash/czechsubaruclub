@@ -5,6 +5,7 @@ import { Footer } from "./(components)/Footer";
 import { CookieConsent } from "./(components)/CookieConsent";
 import { Analytics } from "./(components)/Analytics";
 import { QuizModal } from "./(components)/QuizModal";
+import { UMAMI_ZNACKA } from "@/lib/mereni";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://czechsubaruclub.cz"),
@@ -105,6 +106,7 @@ export default function RootLayout({
         <CookieConsent />
         <Analytics />
         <QuizModal />
+        <script dangerouslySetInnerHTML={{ __html: UMAMI_ZNACKA }} />
       </body>
     </html>
   );
