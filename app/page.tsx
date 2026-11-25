@@ -5,6 +5,7 @@ import { Reveal } from "./(components)/Reveal";
 import { HomeQuizBlock } from "./(components)/HomeQuizBlock";
 import { PhotoCredit, PhotoCreditPlain } from "./(components)/PhotoCredit";
 import { PhotoCredits } from "./(components)/PhotoCredits";
+import { safeJsonLd } from "@/lib/json-ld";
 
 const HISTORY = [
   {
@@ -190,12 +191,12 @@ export default async function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(websiteJsonLd) }}
       />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(organizationJsonLd),
+          __html: safeJsonLd(organizationJsonLd),
         }}
       />
 

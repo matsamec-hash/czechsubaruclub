@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getModel, listModels } from "@/lib/data/models";
 import { PhotoCredit } from '@/app/(components)/PhotoCredit';
 import { creditLine, licenseUrl } from '@/lib/photo-license';
+import { safeJsonLd } from "@/lib/json-ld";
 
 export const dynamicParams = false; // static export: only slugs from generateStaticParams are emitted
 
@@ -167,11 +168,11 @@ export default async function ModelDetailPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(vehicleJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(vehicleJsonLd) }}
       />
 
       {/* === HERO === */}

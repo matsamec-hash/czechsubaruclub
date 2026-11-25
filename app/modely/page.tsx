@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { listModels } from "@/lib/data/models";
 import { ModelsCatalog } from "../(components)/ModelsCatalog";
 import { PhotoCredits } from "../(components)/PhotoCredits";
+import { safeJsonLd } from "@/lib/json-ld";
 
 export const metadata: Metadata = {
   title: "Modely Subaru — kompletní katalog",
@@ -70,11 +71,11 @@ export default async function ModelyPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(itemListJsonLd) }}
       />
 
       <section className="mx-auto max-w-7xl px-8 pt-24 pb-12">
