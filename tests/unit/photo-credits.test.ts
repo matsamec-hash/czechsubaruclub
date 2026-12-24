@@ -39,6 +39,18 @@ describe("photo-license", () => {
     );
   });
 
+  it("links an author's public-domain release to the Commons template text", () => {
+    // PD-self / PD-user are a release by the author ("applies worldwide"),
+    // not the CC Public Domain Mark (meant for works whose copyright expired).
+    expect(licenseUrl("Public domain (PD-self)")).toBe(
+      "https://commons.wikimedia.org/wiki/Template:PD-self",
+    );
+    expect(licenseUrl("Public domain (PD-user-en)")).toBe(
+      "https://commons.wikimedia.org/wiki/Template:PD-user-en",
+    );
+    expect(attributionRequired("Public domain (PD-self)")).toBe(false);
+  });
+
   it("returns null rather than guessing an unknown licence", () => {
     expect(licenseUrl("All rights reserved")).toBeNull();
     expect(licenseUrl(null)).toBeNull();
@@ -85,6 +97,15 @@ describe("data/models.json attribution", () => {
     const bad = withPhoto
       .filter((m) => !m.heroImageLicense || !licenseUrl(m.heroImageLicense))
       .map((m) => `${m.slug}: ${m.heroImageLicense}`);
+    expect(bad).toEqual([]);
+  });
+
+  it("no photo relies on a bare 'Public domain' label", () => {
+    // A bare label gives no reason or jurisdiction. Name the Commons template
+    // that releases the work worldwide (e.g. "Public domain (PD-self)").
+    const bad = withPhoto
+      .filter((m) => /^(public domain|pd)$/i.test((m.heroImageLicense ?? "").trim()))
+      .map((m) => m.slug);
     expect(bad).toEqual([]);
   });
 

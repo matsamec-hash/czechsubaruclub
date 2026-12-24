@@ -16,7 +16,7 @@
     "createdAt": "2026-05-16T18:03:34.313Z",
     "updatedAt": "2026-11-08T12:48:26.012Z",
     "heroImageCredit": "IFCAR",
-    "heroImageLicense": "Public domain",
+    "heroImageLicense": "Public domain (PD-self)",
     "heroImageSource": "https://commons.wikimedia.org/wiki/File:Subaru-XT6.jpg"
   },
   {
@@ -156,7 +156,7 @@
     "createdAt": "2026-05-16T18:03:34.313Z",
     "updatedAt": "2026-11-08T12:48:41.544Z",
     "heroImageCredit": "OSX",
-    "heroImageLicense": "Public domain",
+    "heroImageLicense": "Public domain (PD-user)",
     "heroImageSource": "https://commons.wikimedia.org/wiki/File:2012_Subaru_Liberty_Exiga_%28YA9_MY13%29_wagon_%282015-07-24%29_01.jpg"
   },
   {
@@ -214,10 +214,10 @@
     "wikidataQid": "Q265163",
     "contentTier": "bronze",
     "createdAt": "2026-05-16T18:03:34.313Z",
-    "updatedAt": "2026-11-08T12:48:47.765Z",
-    "heroImageCredit": "he:משתמש:Acidburn24m",
-    "heroImageLicense": "Public domain",
-    "heroImageSource": "https://commons.wikimedia.org/wiki/File:Subarujusty.jpg"
+    "updatedAt": "2026-12-24T23:32:31.358Z",
+    "heroImageCredit": "Rutger van der Maar",
+    "heroImageLicense": "CC BY 2.0",
+    "heroImageSource": "https://commons.wikimedia.org/wiki/File:1988_Subaru_Justy_J10_S_ECVT_1.0.jpg"
   },
   {
     "id": "85b05be6-7f1f-470c-837c-8c41bcd1ae98",
@@ -236,7 +236,7 @@
     "createdAt": "2026-05-16T18:03:34.313Z",
     "updatedAt": "2026-11-08T12:48:49.279Z",
     "heroImageCredit": "Bull-Doser",
-    "heroImageLicense": "Public domain",
+    "heroImageLicense": "Public domain (PD-self)",
     "heroImageSource": "https://commons.wikimedia.org/wiki/File:2023_Subaru_Legacy_au_SIAM_2023.JPG"
   },
   {
@@ -416,7 +416,7 @@
     "createdAt": "2026-05-16T18:03:34.313Z",
     "updatedAt": "2026-11-08T12:49:08.078Z",
     "heroImageCredit": "Svxcess at English Wikipedia",
-    "heroImageLicense": "Public domain",
+    "heroImageLicense": "Public domain (PD-user-en)",
     "heroImageSource": "https://commons.wikimedia.org/wiki/File:1996_Subaru_SVX_in_Polo_Green_Pearl%2C_front_left.jpg"
   },
   {

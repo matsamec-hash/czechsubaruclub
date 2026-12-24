@@ -23,6 +23,11 @@ export function licenseUrl(license?: string | null): string | null {
   const key = license.trim().toLowerCase();
   if (EXPLICIT[key]) return EXPLICIT[key];
 
+  // "Public domain (PD-self)": the author released the work worldwide via a
+  // Commons template. Link the template text, not the CC Public Domain Mark.
+  const pd = license.trim().match(/^public domain \((PD-[A-Za-z-]+)\)$/i);
+  if (pd) return `https://commons.wikimedia.org/wiki/Template:${pd[1]}`;
+
   const m = key.match(
     /^cc[ -]((?:by)(?:[ -](?:sa|nc|nd|nc-sa|nc-nd))?)[ -]?(\d\.\d)$/,
   );
