@@ -23,7 +23,7 @@ export default function SoukromiPage() {
       </h1>
       <div className="prose prose-invert prose-lg max-w-none [&_p]:text-white/70 [&_p]:leading-relaxed [&_h2]:text-white [&_h2]:font-medium [&_h2]:tracking-tight [&_h2]:mt-12 [&_h2]:mb-4 [&_li]:text-white/70 [&_strong]:text-white [&_strong]:font-medium [&_a]:text-[#4a8dff] [&_a:hover]:underline">
         <p className="text-white/40 text-sm mb-12">
-          Aktualizováno 17. května 2026
+          Aktualizováno 25. listopadu 2026
         </p>
 
         <h2>Správce osobních údajů</h2>
@@ -37,8 +37,23 @@ export default function SoukromiPage() {
         <h2>Jaké údaje zpracováváme</h2>
         <ul>
           <li>
-            <strong>Analytika</strong> — anonymizovaná IP a chování na webu
-            (Google Analytics 4, pouze po udělení souhlasu).
+            <strong>Měření návštěvnosti (Umami)</strong> — počítáme, kolik
+            lidí web čte a které stránky, pomocí nástroje Umami, který běží na
+            našem vlastním serveru (<code>analytika.samecdigital.com</code>),
+            ne u třetí strany. Nepoužívá cookies ani jiné úložiště ve vašem
+            prohlížeči a neukládá IP adresu. Zaznamená adresu stránky, odkud
+            jste přišli, typ zařízení, prohlížeč, operační systém, jazyk a
+            přibližnou polohu (stát, region, město). Z IP adresy, údajů o
+            prohlížeči a pravidelně měněné soli se spočítá jednosměrný otisk,
+            ze kterého se zpětně nedá zjistit, kdo jste. Právním základem je
+            oprávněný zájem (čl. 6 odst. 1 písm. f) GDPR) — vědět, kolik lidí
+            web čte a co je zajímá. Měření běží vždy, souhlas nevyžaduje.
+            Proti tomuto zpracování můžete kdykoli vznést námitku (viz Vaše
+            práva).
+          </li>
+          <li>
+            <strong>Analytika Google</strong> — anonymizovaná IP a chování na
+            webu (Google Analytics 4, pouze po udělení souhlasu).
           </li>
           <li>
             <strong>Logy serveru</strong> — IP a User-Agent po dobu nezbytnou
@@ -53,35 +68,34 @@ export default function SoukromiPage() {
 
         <h2>Doba uchování</h2>
         <p>
-          Analytická data jsou uchovávána po dobu 14 měsíců (default GA4),
-          serverové logy maximálně 30 dní. Po této době jsou automaticky
-          smazány.
+          Údaje z měření Umami uchováváme nejdéle 26 měsíců. Analytická data
+          Google Analytics 4 jsou uchovávána po dobu 14 měsíců (výchozí
+          nastavení GA4), serverové logy maximálně 30 dní. Po této době jsou
+          automaticky smazány.
         </p>
 
         <h2>Komu data předáváme</h2>
         <ul>
           <li>
-            <strong>Vercel Inc.</strong> (USA) — hosting webu. Standardní
-            smluvní doložky dle GDPR.
+            <strong>Hostinger</strong> — hosting webu, zpracovává provozní
+            záznamy serveru jako náš zpracovatel.
           </li>
           <li>
-            <strong>Supabase Inc.</strong> (USA / EU regiony) — databáze
-            obsahu encyklopedie. EU region (Frankfurt).
+            <strong>Umami</strong> provozujeme na vlastním serveru. Údaje z
+            měření návštěvnosti zůstávají u nás a nikomu je nepředáváme.
           </li>
           <li>
             <strong>Google LLC</strong> (USA) — Google Analytics 4 a Google
             Search Console. Standardní smluvní doložky dle GDPR.
-          </li>
-          <li>
-            <strong>Wikimedia Foundation</strong> (USA) — hostuje obrázky
-            modelů na Wikimedia Commons (CDN).
           </li>
         </ul>
 
         <h2>Vaše práva</h2>
         <p>
           Máte právo na přístup, opravu, výmaz („být zapomenut"), omezení
-          zpracování, námitku, přenositelnost údajů a odvolání souhlasu.
+          zpracování, přenositelnost údajů, odvolání souhlasu a právo vznést
+          námitku proti zpracování založenému na oprávněném zájmu (například
+          proti měření Umami).
           Žádost pošlete na{" "}
           <a href="mailto:info@samecdigital.com">info@samecdigital.com</a>,
           vyřídíme do 30 dní. Stížnost můžete podat u{" "}

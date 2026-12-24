@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Cookies",
   description:
-    "Informace o cookies používaných na Czech Subaru Club — nezbytné, analytické (GA4 po souhlasu), preferenční.",
+    "Informace o cookies používaných na Czech Subaru Club — nezbytné, analytické (GA4 po souhlasu) a měření návštěvnosti bez cookies (Umami).",
   alternates: { canonical: "/cookies" },
   robots: { index: true, follow: true },
 };
@@ -22,13 +22,14 @@ export default function CookiesPage() {
       </h1>
       <div className="prose prose-invert prose-lg max-w-none [&_p]:text-white/70 [&_p]:leading-relaxed [&_h2]:text-white [&_h2]:font-medium [&_h2]:tracking-tight [&_h2]:mt-12 [&_h2]:mb-4 [&_li]:text-white/70 [&_strong]:text-white [&_strong]:font-medium [&_a]:text-[#4a8dff] [&_a:hover]:underline [&_table]:text-sm [&_table]:my-6 [&_th]:text-white [&_th]:font-medium [&_th]:text-left [&_th]:py-2 [&_th]:pr-4 [&_td]:py-2 [&_td]:pr-4 [&_td]:text-white/70 [&_tr]:border-b [&_tr]:border-white/[0.06]">
         <p className="text-white/40 text-sm mb-12">
-          Aktualizováno 17. května 2026
+          Aktualizováno 25. listopadu 2026
         </p>
 
         <p>
           Cookies jsou malé soubory, které web ukládá v tvém prohlížeči.
           Používáme je pro funkčnost webu a — pouze po souhlasu — pro
-          analytiku návštěvnosti.
+          analytiku návštěvnosti. Samostatně od toho měříme návštěvnost
+          vlastním nástrojem Umami, který žádné cookies nepoužívá (viz níže).
         </p>
 
         <h2>Co používáme</h2>
@@ -79,9 +80,21 @@ export default function CookiesPage() {
           </tbody>
         </table>
 
+        <h2>Měření bez cookies (Umami)</h2>
+        <p>
+          Počet návštěv a čtené stránky měříme nástrojem Umami, který běží na
+          našem vlastním serveru (<code>analytika.samecdigital.com</code>).
+          Nepoužívá <strong>žádné cookies ani jiné úložiště</strong> ve tvém
+          prohlížeči a neukládá IP adresu, proto se spouští vždy a souhlas
+          nevyžaduje. Údaje uchováváme nejdéle 26 měsíců. Podrobnosti a právo
+          vznést námitku najdeš v{" "}
+          <a href="/soukromi">zásadách ochrany osobních údajů</a>.
+        </p>
+
         <h2>Jak udělit / odvolat souhlas</h2>
         <p>
-          Při první návštěvě se zobrazí informační lišta s možností „Přijmout"
+          Souhlas se týká jen cookies Google Analytics 4. Při první návštěvě se
+          zobrazí informační lišta s možností „Přijmout"
           nebo „Odmítnout". Své rozhodnutí můžeš kdykoliv změnit kliknutím na
           „Cookies preference" v patičce webu, nebo smazáním cookie{" "}
           <code>csc-consent</code> v nastavení prohlížeče.

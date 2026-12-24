@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { db, schema } from "@/lib/db";
-import { eq } from "drizzle-orm";
+import { getModel, listModels } from "@/lib/data/models";
+import { PhotoCredit } from '@/app/(components)/PhotoCredit';
+import { creditLine, licenseUrl } from '@/lib/photo-license';
+import { safeJsonLd } from "@/lib/json-ld";
 
-export const revalidate = 86400; // 24h
-export const dynamicParams = true; // allow on-demand SSR for slugs not in generateStaticParams
+export const dynamicParams = false; // static export: only slugs from generateStaticParams are emitted
 
 const CATEGORY_LABEL: Record<string, string> = {
   sedan: "Sedan",
@@ -30,51 +31,22 @@ const CATEGORY_BODY: Record<string, string> = {
 };
 
 async function fetchModel(slug: string) {
-  try {
-    const rows = await db
-      .select()
-      .from(schema.models)
-      .where(eq(schema.models.slug, slug))
-      .limit(1);
-    if (rows.length === 0) {
-      console.log(`[fetchModel] slug=${slug} not found in DB`);
-    }
-    return rows[0] ?? null;
-  } catch (err) {
-    console.error(`[fetchModel] slug=${slug} failed:`, err);
-    return null;
-  }
+  return getModel(slug);
 }
 
-async function fetchSiblings(currentSlug: string) {
-  try {
-    return await db
-      .select({
-        slug: schema.models.slug,
-        name: schema.models.name,
-        heroImageUrl: schema.models.heroImageUrl,
-        category: schema.models.category,
-        productionStart: schema.models.productionStart,
-        productionEnd: schema.models.productionEnd,
-      })
-      .from(schema.models)
-      .orderBy(schema.models.slug);
-  } catch {
-    return [];
-  }
+async function fetchSiblings(_currentSlug: string) {
+  return listModels().map((m) => ({
+    slug: m.slug,
+    name: m.name,
+    heroImageUrl: m.heroImageUrl,
+    category: m.category,
+    productionStart: m.productionStart,
+    productionEnd: m.productionEnd,
+  }));
 }
 
 export async function generateStaticParams() {
-  try {
-    const rows = await db
-      .select({ slug: schema.models.slug })
-      .from(schema.models);
-    console.log(`[generateStaticParams] /modely: ${rows.length} slugs`);
-    return rows.map((r) => ({ slug: r.slug }));
-  } catch (err) {
-    console.error("[generateStaticParams] /modely failed:", err);
-    return [];
-  }
+  return listModels().map((m) => ({ slug: m.slug }));
 }
 
 export async function generateMetadata({
@@ -110,7 +82,11 @@ export async function generateMetadata({
               url: m.heroImageUrl,
               width: 1200,
               height: 630,
-              alt: m.nameFull,
+              // OpenGraph nemá pole pro atribuci — jediné místo, kam se dá
+              // autor a licence u náhledu dostat, je alt text.
+              alt: [m.nameFull, creditLine(m.heroImageCredit, m.heroImageLicense)]
+                .filter(Boolean)
+                .join(" — "),
             },
           ]
         : undefined,
@@ -160,7 +136,21 @@ export default async function ModelDetailPage({
     model: m.name,
     bodyType: CATEGORY_BODY[m.category] ?? m.category,
     ...(m.productionStart && { productionDate: String(m.productionStart) }),
-    ...(m.heroImageUrl && { image: m.heroImageUrl }),
+    ...(m.heroImageUrl && {
+      image: {
+        "@type": "ImageObject",
+        contentUrl: `https://czechsubaruclub.cz${m.heroImageUrl}`,
+        ...(m.heroImageCredit && {
+          creditText: m.heroImageCredit,
+          creator: { "@type": "Person", name: m.heroImageCredit },
+          copyrightNotice: `© ${m.heroImageCredit}`,
+        }),
+        ...(licenseUrl(m.heroImageLicense) && {
+          license: licenseUrl(m.heroImageLicense),
+        }),
+        ...(m.heroImageSource && { acquireLicensePage: m.heroImageSource }),
+      },
+    }),
     ...(m.descriptionCs && { description: m.descriptionCs }),
     ...(m.descriptionEnRaw && !m.descriptionCs && { description: m.descriptionEnRaw }),
     url: `https://czechsubaruclub.cz/modely/${slug}`,
@@ -178,11 +168,11 @@ export default async function ModelDetailPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(vehicleJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(vehicleJsonLd) }}
       />
 
       {/* === HERO === */}
@@ -228,6 +218,27 @@ export default async function ModelDetailPage({
           </p>
         </div>
       </section>
+
+      {/* === HERO FOTO === */}
+      {m.heroImageUrl && (
+        <section className="mx-auto max-w-5xl px-8 -mt-16 mb-4 relative">
+          <figure>
+            <img
+              src={m.heroImageUrl}
+              alt={m.nameFull}
+              className="w-full aspect-[16/9] object-cover rounded-xl border border-white/[0.08] shadow-2xl"
+            />
+            <figcaption>
+              <PhotoCredit
+                credit={m.heroImageCredit}
+                license={m.heroImageLicense}
+                source={m.heroImageSource}
+                className="mt-2 text-[11px] text-white/40"
+              />
+            </figcaption>
+          </figure>
+        </section>
+      )}
 
       {/* === MAIN === */}
       <section className="mx-auto max-w-5xl px-8 pb-16">

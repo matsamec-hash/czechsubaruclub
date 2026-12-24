@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { db, schema } from "@/lib/db";
+import { listModels } from "@/lib/data/models";
 import { ModelsCatalog } from "../(components)/ModelsCatalog";
-
-export const revalidate = 3600;
+import { PhotoCredits } from "../(components)/PhotoCredits";
+import { safeJsonLd } from "@/lib/json-ld";
 
 export const metadata: Metadata = {
   title: "Modely Subaru — kompletní katalog",
@@ -18,23 +18,19 @@ export const metadata: Metadata = {
 };
 
 async function fetchModels() {
-  try {
-    return await db
-      .select({
-        slug: schema.models.slug,
-        name: schema.models.name,
-        nameFull: schema.models.nameFull,
-        category: schema.models.category,
-        productionStart: schema.models.productionStart,
-        productionEnd: schema.models.productionEnd,
-        heroImageUrl: schema.models.heroImageUrl,
-        wikidataQid: schema.models.wikidataQid,
-      })
-      .from(schema.models)
-      .orderBy(schema.models.slug);
-  } catch {
-    return [];
-  }
+  return listModels().map((m) => ({
+    slug: m.slug,
+    name: m.name,
+    nameFull: m.nameFull,
+    category: m.category,
+    productionStart: m.productionStart,
+    productionEnd: m.productionEnd,
+    heroImageUrl: m.heroImageUrl,
+    heroImageCredit: m.heroImageCredit ?? null,
+    heroImageLicense: m.heroImageLicense ?? null,
+    heroImageSource: m.heroImageSource ?? null,
+    wikidataQid: m.wikidataQid,
+  }));
 }
 
 const breadcrumbJsonLd = {
@@ -75,11 +71,11 @@ export default async function ModelyPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(itemListJsonLd) }}
       />
 
       <section className="mx-auto max-w-7xl px-8 pt-24 pb-12">
@@ -109,6 +105,8 @@ export default async function ModelyPage() {
           <ModelsCatalog models={models} />
         )}
       </section>
+
+      <PhotoCredits photos={models} />
     </>
   );
 }
