@@ -60,14 +60,6 @@ export function Footer() {
                 Pochlub se
               </Link>
             </li>
-            <li>
-              <Link
-                href="/#diskuze"
-                className="hover:text-white transition"
-              >
-                Diskuze
-              </Link>
-            </li>
           </ul>
         </div>
         <div>

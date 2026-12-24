@@ -133,51 +133,6 @@ async function fetchModels() {
 }
 
 
-const FORUM_THREADS = [
-  {
-    title: "EJ207 → EJ257 přestavba — co řešit?",
-    cat: "Tuning",
-    author: "Pavel K.",
-    replies: 23,
-    time: "2h",
-  },
-  {
-    title: "Hledám díly na Alcyone XT 1989",
-    cat: "JDM",
-    author: "Honza B.",
-    replies: 8,
-    time: "5h",
-  },
-  {
-    title: "Sambar — výhody/nevýhody jako daily?",
-    cat: "Údržba",
-    author: "Lucie M.",
-    replies: 17,
-    time: "včera",
-  },
-  {
-    title: "WRC 1995 livery — vinyl nebo postřik?",
-    cat: "Tuning",
-    author: "Tomáš V.",
-    replies: 31,
-    time: "včera",
-  },
-  {
-    title: "Forester SH AWD bad — diagnostika?",
-    cat: "Údržba",
-    author: "Karel S.",
-    replies: 12,
-    time: "2 d",
-  },
-  {
-    title: "Komu se podařil import z Japonska 2025?",
-    cat: "JDM",
-    author: "Eliška N.",
-    replies: 24,
-    time: "3 d",
-  },
-];
-
 export default async function HomePage() {
   const models = await fetchModels();
   const heroes = models.filter((m) =>
@@ -342,7 +297,7 @@ export default async function HomePage() {
               href: "#komunita",
               num: "04",
               title: "Komunita",
-              count: "Pochlub se autem + diskuze",
+              count: "Pochlub se autem",
             },
           ].map((c, i, arr) => (
             <a
@@ -521,75 +476,10 @@ export default async function HomePage() {
         </Reveal>
       </section>
 
-      {/* === DISKUZE === */}
-      <section id="diskuze" className="mx-auto max-w-7xl px-8 pt-32">
-        <Reveal className="flex flex-wrap items-end justify-between gap-5 mb-14">
-          <div>
-            <div className="text-[12px] text-white/40 mb-4">
-              05 — Fórum
-              <span className="inline-block ml-3 px-2 py-0.5 bg-[#4a8dff]/10 text-[#4a8dff] text-[10px] uppercase tracking-wider rounded font-medium align-middle">
-                Phase 6
-              </span>
-            </div>
-            <h2 className="text-[clamp(36px,4.5vw,56px)] font-medium tracking-[-0.035em] leading-none text-white">
-              <em className="not-italic font-normal font-serif italic">
-                Diskuze.
-              </em>
-            </h2>
-          </div>
-          <span className="text-[14px] text-white/40 max-w-[300px] md:text-right">
-            Údržba, tuning, JDM lov — mockup.
-          </span>
-        </Reveal>
-        <Reveal className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-8">
-          {[
-            ["Údržba & servis", "42 témat"],
-            ["Tuning & úpravy", "28 témat"],
-            ["JDM import & lov", "19 témat"],
-            ["Rally & motorsport", "15 témat"],
-          ].map(([title, count]) => (
-            <div
-              key={title}
-              className="p-6 bg-[#131316] rounded-lg transition hover:bg-[#1a1a1e]"
-            >
-              <h4 className="text-[14px] font-medium text-white mb-1.5">
-                {title}
-              </h4>
-              <div className="text-[12px] text-white/40">{count}</div>
-            </div>
-          ))}
-        </Reveal>
-        <Reveal>
-          <div className="bg-[#131316] rounded-lg overflow-hidden">
-            {FORUM_THREADS.map((t, i, arr) => (
-              <a
-                key={t.title}
-                href="#"
-                className={`flex items-center gap-4 px-6 py-5 transition hover:bg-[#1a1a1e] ${
-                  i < arr.length - 1 ? "border-b border-white/[0.04]" : ""
-                }`}
-              >
-                <div className="flex-1 min-w-0">
-                  <div className="text-[14px] font-medium text-white mb-1 truncate">
-                    {t.title}
-                  </div>
-                  <div className="text-[11px] text-white/40">
-                    {t.cat} · {t.author} · před {t.time}
-                  </div>
-                </div>
-                <div className="text-[12px] text-white/60 tabular-nums whitespace-nowrap">
-                  {t.replies} odp.
-                </div>
-              </a>
-            ))}
-          </div>
-        </Reveal>
-      </section>
-
       {/* === HISTORIE === */}
       <section id="historie" className="mx-auto max-w-7xl px-8 pt-48 pb-24">
         <Reveal>
-          <div className="text-[12px] text-white/40 mb-4">06 — Background</div>
+          <div className="text-[12px] text-white/40 mb-4">05 — Background</div>
         </Reveal>
         <Reveal className="grid md:grid-cols-2 gap-20">
           <div>
@@ -667,7 +557,7 @@ export default async function HomePage() {
         <Reveal className="flex flex-wrap items-end justify-between gap-5 mb-14">
           <div>
             <div className="text-[12px] text-white/40 mb-4">
-              07 — Chronologie
+              06 — Chronologie
             </div>
             <h2 className="text-[clamp(36px,4.5vw,56px)] font-medium tracking-[-0.035em] leading-none text-white">
               <em className="not-italic font-normal font-serif italic">

@@ -159,4 +159,11 @@ describe("every place that renders a model photo also renders a credit", () => {
     const src = read("app/page.tsx");
     expect(src).not.toMatch(/FAKE_USERS/);
   });
+
+  it("the homepage has no invented forum threads", () => {
+    // Made-up threads with author names and reply counts posed as a real community.
+    const src = read("app/page.tsx");
+    expect(src).not.toMatch(/FORUM_THREADS|mockup|id="diskuze"/i);
+    expect(read("app/(components)/Footer.tsx")).not.toMatch(/#diskuze/);
+  });
 });
